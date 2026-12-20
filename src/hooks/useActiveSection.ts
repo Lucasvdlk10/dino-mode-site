@@ -1,0 +1,3 @@
+import { useEffect,useState } from 'react';
+import { nav } from '../data/app';
+export function useActiveSection(){const [active,setActive]=useState<string>('inicio');useEffect(()=>{let pending=false;const update=()=>{pending=false;const offset=130;let id:string='inicio';for(const n of nav){const section=document.getElementById(n.id);if(section&&section.getBoundingClientRect().top<=offset)id=n.id;}setActive(id);};const onScroll=()=>{if(!pending){pending=true;requestAnimationFrame(update);}};update();window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);return()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onScroll);};},[]);return active;}

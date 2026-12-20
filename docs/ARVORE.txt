@@ -1,0 +1,92 @@
+dino-mode-site/
+├── design-system/
+│   └── dino-mode/
+│       ├── pages/
+│       │   └── landing.md
+│       └── MASTER.md
+├── docs/
+│   ├── ARVORE.txt
+│   ├── EXTRACAO.md
+│   └── VALIDACAO.md
+├── preview/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Download.js
+│   │   │   ├── ErrorBoundary.js
+│   │   │   ├── Header.js
+│   │   │   ├── Icon.js
+│   │   │   ├── Media.js
+│   │   │   └── Modal.js
+│   │   ├── data/
+│   │   │   ├── app.js
+│   │   │   └── feedback.js
+│   │   ├── hooks/
+│   │   │   └── useActiveSection.js
+│   │   ├── sections/
+│   │   │   ├── Faq.js
+│   │   │   ├── Features.js
+│   │   │   ├── Feedback.js
+│   │   │   ├── Footer.js
+│   │   │   ├── Hero.js
+│   │   │   ├── Install.js
+│   │   │   └── Showcase.js
+│   │   ├── styles/
+│   │   │   ├── global.css
+│   │   │   └── tokens.css
+│   │   ├── App.js
+│   │   └── main.js
+│   ├── vendor/
+│   │   ├── LICENSE.txt
+│   │   ├── react-dom.js
+│   │   ├── react.js
+│   │   └── runtime.js
+│   └── index.html
+├── public/
+│   ├── assets/
+│   │   ├── brand.webp
+│   │   ├── dino-pink.webp
+│   │   ├── dino-training.webp
+│   │   ├── dino.webp
+│   │   └── exercise.webp
+│   └── downloads/
+│       └── DINO_MODE_1_0_4.apk
+├── scripts/
+│   ├── build-static.mjs
+│   └── serve.mjs
+├── src/
+│   ├── components/
+│   │   ├── Download.tsx
+│   │   ├── ErrorBoundary.tsx
+│   │   ├── Header.tsx
+│   │   ├── Icon.tsx
+│   │   ├── Media.tsx
+│   │   └── Modal.tsx
+│   ├── data/
+│   │   ├── app.ts
+│   │   └── feedback.ts
+│   ├── hooks/
+│   │   └── useActiveSection.ts
+│   ├── sections/
+│   │   ├── Faq.tsx
+│   │   ├── Features.tsx
+│   │   ├── Feedback.tsx
+│   │   ├── Footer.tsx
+│   │   ├── Hero.tsx
+│   │   ├── Install.tsx
+│   │   └── Showcase.tsx
+│   ├── styles/
+│   │   ├── global.css
+│   │   └── tokens.css
+│   ├── App.tsx
+│   └── main.tsx
+├── tests/
+│   ├── site.spec.ts
+│   └── unit.test.mjs
+├── .gitignore
+├── README.md
+├── eslint.config.mjs
+├── index.html
+├── package.json
+├── playwright.config.ts
+├── tsconfig.json
+└── vite.config.ts

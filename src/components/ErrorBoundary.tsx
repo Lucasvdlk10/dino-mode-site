@@ -1,0 +1,2 @@
+import {Component,type ReactNode} from 'react';import {Download} from './Download';
+export class ErrorBoundary extends Component<{children:ReactNode},{failed:boolean}>{state={failed:false};static getDerivedStateFromError(){return {failed:true};}render(){return this.state.failed?<main className="container recovery"><h1>Não foi possível carregar o site.</h1><p>Recarregue a página ou baixe o APK diretamente.</p><button className="button secondary" onClick={()=>location.reload()}>Recarregar página</button><Download/></main>:this.props.children;}}

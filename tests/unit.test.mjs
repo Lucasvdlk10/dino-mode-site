@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile,stat} from 'node:fs/promises';
+import {validateFeedback} from '../preview/src/data/feedback.js';
+import {app,tabs,features,nav} from '../preview/src/data/app.js';
+test('feedback inválido retorna erros por campo',()=>{assert.equal(Object.keys(validateFeedback({category:'',message:'x',contact:'inválido'})).length,3);});
+test('feedback válido, contato opcional',()=>{assert.deepEqual(validateFeedback({category:'interface',message:'Teste de feedback válido',contact:''}),{});});
+test('feedback rejeita categoria desconhecida',()=>{assert.ok(validateFeedback({category:'maliciosa',message:'Mensagem válida',contact:''}).category);});
+test('limite de caracteres',()=>{assert.ok(validateFeedback({category:'outro',message:'a'.repeat(2001),contact:''}).message);});
+test('navegação e cards consistentes',()=>{assert.equal(new Set(nav.map(n=>n.id)).size,nav.length);for(const feature of features)assert.ok(tabs.some(t=>t.id===feature.tab));});
+test('arquivo original e SHA-256',async()=>{const url=new URL('../public/downloads/DINO_MODE_1_0_4.apk',import.meta.url);assert.equal((await stat(url)).size,app.bytes);assert.equal(createHash('sha256').update(await readFile(url)).digest('hex'),app.sha256);});
